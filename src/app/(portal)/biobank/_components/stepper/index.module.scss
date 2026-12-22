@@ -1,0 +1,59 @@
+.stepper {
+  --cell: calc(36 * var(--u));
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border: calc(1 * var(--u)) solid #c9c8c4;
+  border-radius: calc(2 * var(--u));
+  background: #fff;
+  color: #121214;
+
+  button,
+  output {
+    display: flex;
+    width: var(--cell);
+    height: var(--cell);
+    align-items: center;
+    justify-content: center;
+  }
+
+  output {
+    font-size: calc(15 * var(--u));
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: #f0efec;
+    }
+
+    &:disabled {
+      color: #b5b4b0;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: calc(2 * var(--u)) solid #121214;
+      outline-offset: calc(-2 * var(--u));
+    }
+  }
+}
+
+.lg {
+  --cell: calc(54 * var(--u));
+}
+
+@media (max-width: 640px) {
+  .stepper {
+    --cell: calc(44 * var(--u));
+  }
+
+  .lg {
+    --cell: calc(52 * var(--u));
+  }
+}

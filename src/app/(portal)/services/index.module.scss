@@ -1,0 +1,212 @@
+.page {
+  background: #f5f5f5;
+  color: #121214;
+  font-family: var(--portal-body-font-family);
+}
+
+.inner {
+  max-width: var(--portal-content-max);
+  margin: 0 auto;
+}
+
+// 首屏沿用原 Platform 页的背景图和排版
+.hero {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.bg,
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.bg {
+  background: url("/assets/images/home-v2/bg-1218-services.webp") center
+    bottom / cover no-repeat;
+}
+
+.overlay {
+  background:
+    linear-gradient(171deg, rgb(0 0 0 / 0%) 40%, rgb(0 0 0 / 70%) 92%),
+    linear-gradient(90deg, rgb(8 4 24 / 60%) 0%, rgb(8 4 24 / 0%) 62%);
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 120px var(--portal-content-pad-x);
+}
+
+.title {
+  max-width: 1439px;
+  margin-bottom: 32px;
+  color: #fff;
+  font-family: var(--portal-hero-font-family);
+  font-size: var(--portal-hero-title-size);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.subtitle {
+  max-width: 1201px;
+  color: #fff;
+  font-size: var(--portal-hero-subtitle-size);
+  line-height: var(--portal-hero-subtitle-line);
+}
+
+.services {
+  padding: 120px var(--portal-content-pad-x) 140px;
+}
+
+.heading {
+  margin-bottom: 48px;
+  font-family: var(--portal-hero-font-family);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 36px 40px;
+  border: 1px solid #e2e1dd;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: #c32f8a;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+
+  p {
+    max-width: 1150px;
+    margin-top: 10px;
+    color: #5b5a61;
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+
+.number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgb(195 47 138 / 10%);
+  color: #c32f8a;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.cta {
+  padding: 120px var(--portal-content-pad-x) 140px;
+  background: #fff;
+
+  h2 {
+    font-family: var(--portal-hero-font-family);
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 880px;
+    margin-top: 24px;
+    font-size: 24px;
+    line-height: 38px;
+  }
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 560px;
+  }
+  .heroContent {
+    padding: 140px 32px 72px;
+  }
+  .title {
+    margin-bottom: 20px;
+    font-size: 36px;
+  }
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .services,
+  .cta {
+    padding: 64px 32px 80px;
+  }
+  .heading {
+    margin-bottom: 28px;
+    font-size: 28px;
+  }
+  .item {
+    gap: 20px;
+    padding: 24px;
+
+    h3 {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 25px;
+    }
+  }
+  .number {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+  .cta h2 {
+    font-size: 32px;
+  }
+  .cta p {
+    font-size: 17px;
+    line-height: 27px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroContent,
+  .services,
+  .cta {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}

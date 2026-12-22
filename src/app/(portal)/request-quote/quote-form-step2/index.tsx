@@ -34,6 +34,8 @@ interface QuoteFormStep2Props {
   onChange: (key: keyof Step2Data) => (value: string) => void;
   onBack: () => void;
   onSubmit: (e: React.FormEvent) => void;
+  backLabel?: string;
+  submitLabel?: string;
 }
 
 export default function QuoteFormStep2({
@@ -44,6 +46,8 @@ export default function QuoteFormStep2({
   onChange,
   onBack,
   onSubmit,
+  backLabel = 'Back',
+  submitLabel = 'Submit Project Brief',
 }: QuoteFormStep2Props) {
   const [errors, setErrors] = useState<
     Partial<Record<keyof Step2Data, string>>
@@ -155,11 +159,11 @@ export default function QuoteFormStep2({
       {/* 操作按钮区 — Back 在左，Submit 在右 */}
       <div className={styles.actions}>
         <ArrowButton iconPosition="left" onClick={onBack} type="button">
-          Back
+          {backLabel}
         </ArrowButton>
 
         <ArrowButton disabled={isPending} type="submit">
-          {isPending ? 'Submitting...' : 'Submit Project Brief'}
+          {isPending ? 'Submitting...' : submitLabel}
         </ArrowButton>
       </div>
     </form>

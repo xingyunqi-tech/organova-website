@@ -5,7 +5,7 @@ import AboutView from './index';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn about the Organova team, our mission to advance precision oncology, and the science behind our patient-derived organoid platform.',
+    'OrgaNova Bio develops human biospecimens into research-ready tissue products and carries their biological value forward through tissue analysis, spatial biology, and functional models.',
 };
 
 export default async function AboutPage() {

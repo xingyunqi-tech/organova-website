@@ -1,4 +1,5 @@
 .contactSection {
+  position: relative;
   background: #fff;
   color: #000;
 }
@@ -10,7 +11,7 @@
   display: flex;
   flex-direction: column;
   gap: 86px;
-  padding: 200px var(--portal-content-pad-x) 190px;
+  padding: 300px var(--portal-content-pad-x) 190px;
 }
 
 .contactTitle {
@@ -27,4 +28,40 @@
   justify-content: space-between;
   gap: 32px;
   max-width: var(--portal-content-max, 1440px);
+}
+
+// 1218：白底页面给固定导航垫一条黑底
+.contactSection::before {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background:
+    linear-gradient(rgb(8 4 24 / 55%), rgb(8 4 24 / 55%)),
+    url("/assets/images/home-v2/bg-1218-band.webp") center 30% / cover no-repeat,
+    #000;
+  content: "";
+}
+
+/* 手机 / 平板：@media 内的 px 是真实像素 */
+@media (max-width: 1024px) {
+  .contactContent {
+    gap: 28px;
+    padding: 112px 20px 72px;
+  }
+
+  .contactTitle {
+    font-size: 36px;
+  }
+
+  .contentLayout {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .contactSection::before {
+    height: 64px;
+  }
 }

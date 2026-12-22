@@ -7,7 +7,8 @@
   justify-content: center;
   min-height: calc(100vh - 120px);
   padding: 120px 24px;
-  background: #fff;
+  // 顶部导航是白字透明条，垫一条同高的黑底
+  background: linear-gradient(#000 60px, #fff 60px);
 }
 
 /* 主容器：Figma width 913，整体居中，head 与 actions 间距 99px */
@@ -129,5 +130,60 @@
 
   &:hover {
     background: #1f2024;
+  }
+}
+
+/* 手机 / 平板：@media 内的 px 是真实像素 */
+@media (max-width: 1024px) {
+  .section {
+    padding: 112px 20px 64px;
+    background: linear-gradient(#000 64px, #fff 64px);
+  }
+
+  .container {
+    gap: 40px;
+  }
+
+  .head {
+    gap: 24px;
+  }
+
+  .checkIcon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .copy {
+    gap: 20px;
+  }
+
+  .lead {
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .message,
+  .confirmation {
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .btnOutline,
+  .btnSolid {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+  }
+
+  .btnSolid {
+    gap: 12px;
   }
 }

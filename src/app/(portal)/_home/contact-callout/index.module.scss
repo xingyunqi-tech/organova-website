@@ -1,0 +1,75 @@
+.section {
+  padding: 140px var(--portal-content-pad-x);
+  background: #fff;
+  color: #000;
+}
+.inner {
+  max-width: var(--portal-content-max);
+  margin: 0 auto;
+}
+.inner h2 {
+  font-optical-sizing: auto;
+  font-family: var(--portal-hero-font-family);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: normal;
+}
+.inner p {
+  max-width: 1035px;
+  margin-top: 40px;
+  font-size: 24px;
+  line-height: 38px;
+  color: #3c3c42;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  margin-top: 40px;
+}
+.action {
+  min-height: 65px;
+}
+@media (max-width: 1024px) {
+  .section {
+    padding: 80px 32px;
+  }
+  .inner {
+    max-width: none;
+  }
+  .inner h2 {
+    font-size: 40px;
+    line-height: 1.25;
+  }
+  .inner p {
+    max-width: 720px;
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .actions {
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .actions .action {
+    min-height: 48px;
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 24px;
+  }
+  .inner h2 {
+    font-size: 34px;
+  }
+  .inner p {
+    font-size: 16px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

@@ -4,7 +4,7 @@ import HomeView from './_home';
 export const metadata: Metadata = {
   title: 'Home',
   description:
-    'Organova provides patient-derived organoid (PDO) models for oncology drug efficacy testing, immunotherapy, and translational research across 30+ tumor types.',
+    'OrgaNova connects human tissue, molecular and spatial analysis, functional organoid models, and preclinical research to advance translational insight.',
 };
 
 export default function HomePage() {

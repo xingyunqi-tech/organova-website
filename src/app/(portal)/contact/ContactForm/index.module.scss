@@ -61,3 +61,45 @@
   font-size: 14px;
   line-height: 1.4;
 }
+
+/* 手机 / 平板：@media 内的 px 是真实像素 */
+@media (max-width: 1024px) {
+  .form {
+    gap: 28px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .contactSubtitle {
+    font-size: 20px;
+  }
+
+  .formRow {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .fieldHalf {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .fieldFull {
+    max-width: none;
+  }
+
+  .submitBtn {
+    margin-top: 12px;
+  }
+
+  .successMessage {
+    gap: 16px;
+    font-size: 18px;
+  }
+
+  .errorMsg {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+}

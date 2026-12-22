@@ -13,9 +13,10 @@
  */
 .page {
   position: relative;
-  background: #fff;
+  // 顶部导航是 fixed 的透明条（白字），这里垫一条同高的黑底
+  background: linear-gradient(#000 60px, #fff 60px);
   min-height: 100vh;
-  padding: 0 0 230px;
+  padding: 60px 0 230px;
 }
 
 .content {
@@ -23,7 +24,7 @@
 }
 
 .header {
-  padding: 200px 0 90px;
+  padding: 140px 0 90px;
 }
 
 .title {
@@ -50,4 +51,188 @@
 
 .formArea {
   padding-top: 40px;
+}
+
+/* 询价清单摘要（从产品目录带过来时显示，替代 Step 1） */
+.summary {
+  padding: 40px;
+  border: 1px solid #d9d9de;
+  background: #f7f7f8;
+  font-family: var(--portal-body-font-family);
+  color: #121214;
+
+  ul {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #d9d9de;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 20px 0;
+    border-bottom: 1px solid #d9d9de;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  li strong {
+    display: block;
+    font-weight: 500;
+  }
+
+  li div span {
+    display: block;
+    font-size: 15px;
+    line-height: 24px;
+    color: #5b5b66;
+  }
+}
+
+.summaryHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+  }
+
+  h2 span {
+    margin-left: 12px;
+    font-size: 15px;
+    font-weight: 400;
+    color: #5b5b66;
+  }
+
+  a {
+    font-size: 16px;
+    color: #121214;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.summaryQty {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: #121214;
+}
+
+.summaryNote {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 26px;
+  white-space: pre-wrap;
+
+  span {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5b5b66;
+  }
+}
+
+.summaryHint {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: #5b5b66;
+}
+
+/* 手机 / 平板：@media 内的 px 不会被转成 vw，是真实像素 */
+@media (max-width: 1024px) {
+  .page {
+    background: linear-gradient(#000 64px, #fff 64px);
+    padding: 64px 0 80px;
+  }
+
+  .content {
+    padding: 0 20px;
+  }
+
+  .header {
+    padding: 48px 0 32px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .formArea {
+    padding-top: 32px;
+  }
+
+  .summary {
+    padding: 20px;
+
+    ul {
+      margin-top: 16px;
+    }
+
+    li {
+      gap: 16px;
+      padding: 14px 0;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    li div span {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  .summaryHead {
+    gap: 12px;
+
+    h2 {
+      font-size: 19px;
+      line-height: 26px;
+    }
+
+    h2 span {
+      margin-left: 8px;
+      font-size: 14px;
+    }
+
+    a {
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+  }
+
+  .summaryQty {
+    font-size: 15px;
+  }
+
+  .summaryNote {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 22px;
+
+    span {
+      font-size: 12px;
+    }
+  }
+
+  .summaryHint {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 20px;
+  }
 }

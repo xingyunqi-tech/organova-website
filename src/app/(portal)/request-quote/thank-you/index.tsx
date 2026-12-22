@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { SvgIcon } from '@/components/SvgIcon';
 import styles from './index.module.scss';
 
-export default function ThankYou() {
+export default function ThankYou({ inquiry = false }: { inquiry?: boolean }) {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
@@ -29,9 +29,9 @@ export default function ThankYou() {
             <div className={styles.lead}>
               <h1 className={styles.title}>Thank You.</h1>
               <p className={styles.message}>
-                We&apos;ve received your project brief. A member of our
-                scientific team will review your program details and reach out
-                within two business days.
+                {inquiry
+                  ? 'We’ve received your inquiry list. A member of our team will confirm availability and pricing and reach out within two business days.'
+                  : 'We’ve received your project brief. A member of our scientific team will review your program details and reach out within two business days.'}
               </p>
             </div>
             <p className={styles.confirmation}>
@@ -44,8 +44,8 @@ export default function ThankYou() {
           <Link className={styles.btnOutline} href="/">
             Back To Home
           </Link>
-          <Link className={styles.btnSolid} href="/tumor-types">
-            Explore Our Biobank
+          <Link className={styles.btnSolid} href="/biobank">
+            Explore Products & Biobank
             <SvgIcon color="#fff" name="arrow-right" size={24} />
           </Link>
         </div>

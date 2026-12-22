@@ -193,3 +193,101 @@
   opacity: 1;
   visibility: visible;
 }
+
+/* 手机 / 平板：@media 内的 px 是真实像素 */
+@media (max-width: 1024px) {
+  .section {
+    padding: 56px 20px 48px;
+  }
+
+  .sectionTitle {
+    margin-bottom: 32px;
+    font-size: 28px;
+  }
+
+  // 手机上改成竖排时间线，说明文字直接展开
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .line {
+    top: 8px;
+    right: auto;
+    bottom: 8px;
+    left: 5px;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.25) 0%, #000 100%);
+  }
+
+  .timeline:hover .node:not(:hover),
+  .timeline:hover .line {
+    opacity: 1;
+  }
+
+  .node {
+    flex-direction: row;
+    gap: 16px;
+    cursor: default;
+  }
+
+  .marker {
+    height: 20px;
+  }
+
+  .circleDot,
+  .squareDot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .node:hover .circleDot,
+  .node:hover .squareDot {
+    transform: none;
+  }
+
+  .nodeContent {
+    gap: 4px;
+  }
+
+  .year {
+    font-size: 16px;
+  }
+
+  .yearCurrent {
+    font-size: 24px;
+  }
+
+  .label {
+    font-size: 15px;
+  }
+
+  .labelCurrent {
+    font-size: 17px;
+  }
+
+  .node {
+    flex-wrap: wrap;
+  }
+
+  .tooltip,
+  .node:hover .tooltip {
+    position: static;
+    flex-basis: 100%;
+    width: auto;
+    max-width: none;
+    margin-top: -8px;
+    padding: 0 0 0 28px;
+    transform: none;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #4d4f56;
+    font-size: 14px;
+    opacity: 1;
+    visibility: visible;
+  }
+}

@@ -4,7 +4,7 @@ import RequestQuoteView from './index';
 export const metadata: Metadata = {
   title: 'Request a Quote',
   description:
-    "Submit a quote request for Organova's drug efficacy testing, PDO model development, or custom organoid assay services.",
+    'Request a quote from OrgaNova for human tissue products, tissue microarrays, organoid models, or a custom research study.',
 };
 
 export default RequestQuoteView;

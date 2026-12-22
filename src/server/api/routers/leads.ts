@@ -51,19 +51,31 @@ const contactSubmitSchema = z.object({
   message: z.string().min(1).max(5000),
 });
 
-const rfqSubmitSchema = z.object({
-  cancerType: z.string().trim().min(1).max(256),
-  drugModality: z.string().trim().min(1).max(128),
-  studyType: z.string().trim().min(1).max(128),
-  numCompounds: z.string().trim().min(1).max(32),
-  turnaround: z.string().trim().min(1).max(64),
+const rfqContactFields = {
   firstName: z.string().min(1).max(128),
   lastName: z.string().min(1).max(128),
   email: z.email().max(512),
   company: z.string().min(1).max(256),
   jobTitle: z.string().max(256).optional(),
   phone: z.string().max(64).optional(),
-});
+};
+
+// 询价有两种来源：研究项目询价（填 Step 1 的研究信息），
+// 或产品目录的询价清单（清单内容与备注写入 message）
+const rfqSubmitSchema = z.union([
+  z.object({
+    cancerType: z.string().trim().min(1).max(256),
+    drugModality: z.string().trim().min(1).max(128),
+    studyType: z.string().trim().min(1).max(128),
+    numCompounds: z.string().trim().min(1).max(32),
+    turnaround: z.string().trim().min(1).max(64),
+    ...rfqContactFields,
+  }),
+  z.object({
+    message: z.string().trim().min(1).max(5000),
+    ...rfqContactFields,
+  }),
+]);
 
 function buildWhere(input: {
   search?: string;

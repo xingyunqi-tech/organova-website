@@ -67,3 +67,28 @@
 .btnRow {
   display: flex;
 }
+
+/* 手机 / 平板：@media 内的 px 是真实像素 */
+@media (max-width: 1024px) {
+  .section {
+    padding: 56px 20px 64px;
+  }
+
+  .sectionTitle {
+    margin-bottom: 24px;
+    font-size: 28px;
+  }
+
+  .storyStack {
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .blockHeading {
+    font-size: 22px;
+  }
+
+  .blockText {
+    font-size: 17px;
+  }
+}

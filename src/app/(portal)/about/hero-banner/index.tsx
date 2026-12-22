@@ -4,12 +4,12 @@ export default function HeroBanner() {
   return (
     <section className={styles.hero}>
       <div className={styles.content}>
-        <h1 className={styles.title}>
-          Why do so many promising cancer drugs fail?
-        </h1>
+        <h1 className={styles.title}>Human Biology, Carried Forward</h1>
         <p className={styles.subtitle}>
-          We started with a question that has defined our mission: to build a
-          preclinical model that finally reflects human biology.
+          Human tissue carries the cellular relationships, tissue architecture,
+          molecular signals, and disease context that define human biology. It
+          provides a biologically grounded foundation for preclinical and
+          translational research.
         </p>
       </div>
     </section>

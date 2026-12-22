@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
 // reset 仅在 portal 子树生效，避免影响 admin 子树的 AntD 组件默认样式
 import '@unocss/reset/tailwind.css';
+import { HomeFooter } from '@/components/HomeFooter';
+import { PortalChrome } from '@/components/PortalChrome';
 import { PortalFooter } from '@/components/PortalFooter';
-import { PortalHeader } from '@/components/PortalHeader';
-import { PortalStickyNav } from '@/components/PortalStickyNav';
 import { PortalLayoutProvider } from '@/context/portal-layout-context';
 import { getFrontendConfig } from '@/server/services/config';
 
@@ -30,10 +30,17 @@ export default async function PortalLayout({
           } as CSSProperties
         }
       >
-        <PortalHeader />
-        <main>{children}</main>
-        <PortalStickyNav />
-        <PortalFooter />
+        <PortalChrome
+          defaultFooter={<PortalFooter />}
+          homeFooter={
+            <HomeFooter
+              email={cfg.social?.email}
+              linkedin={cfg.social?.linkedin}
+            />
+          }
+        >
+          {children}
+        </PortalChrome>
       </div>
     </PortalLayoutProvider>
   );

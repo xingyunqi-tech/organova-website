@@ -1,8 +1,26 @@
 .hero {
   position: relative;
-  background: #000;
-  padding: 200px var(--portal-content-pad-x);
+  // 1218：首屏沿用首页的背景图，底部渐隐到黑色
+  background:
+    linear-gradient(rgb(0 0 0 / 0%) 60%, #000 100%),
+    linear-gradient(
+      90deg,
+      rgb(8 4 24 / 88%) 0%,
+      rgb(8 4 24 / 62%) 38%,
+      rgb(8 4 24 / 0%) 78%
+    ),
+    url("/assets/images/home-v2/bg-1218-about.webp") center / cover no-repeat,
+    #000;
+  padding: 280px var(--portal-content-pad-x) 200px;
   overflow: hidden;
+}
+
+// 桌面端把背景放大并靠左对齐，让类器官整体右移，给标题留出暗区
+@media (min-width: 1025px) {
+  .hero {
+    background-position: center, center, left center, center;
+    background-size: auto, auto, 130% auto, auto;
+  }
 }
 
 .content {
@@ -33,4 +51,21 @@
   color: #fff;
   margin: 0;
   max-width: 1345px;
+}
+
+/* 手机 / 平板：@media 内的 px 是真实像素 */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 140px 20px 72px;
+  }
+
+  .title {
+    margin-bottom: 20px;
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    line-height: 1.5;
+  }
 }

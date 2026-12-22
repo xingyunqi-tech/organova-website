@@ -90,3 +90,35 @@
   line-height: 1.2;
   color: #ea3636;
 }
+
+/* 手机 / 平板：@media 内的 px 是真实像素（输入字号 ≥16px，避免 iOS 聚焦时自动放大） */
+@media (max-width: 1024px) {
+  .field {
+    padding-top: 26px;
+  }
+
+  .floatingLabel {
+    top: 26px;
+    font-size: 17px;
+  }
+
+  .field:focus-within .floatingLabel,
+  .isFilled .floatingLabel {
+    top: 6px;
+    font-size: 12px;
+  }
+
+  .input {
+    font-size: 17px;
+  }
+
+  .textarea {
+    min-height: 110px;
+  }
+
+  .error {
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 13px;
+  }
+}

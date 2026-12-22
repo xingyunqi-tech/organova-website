@@ -109,3 +109,45 @@
   margin: 0;
   line-height: 1.4;
 }
+
+/* 手机 / 平板：@media 内的 px 是真实像素 */
+@media (max-width: 1024px) {
+  .section {
+    padding: 64px 20px 48px;
+  }
+
+  .sectionTitle {
+    margin-bottom: 28px;
+    font-size: 28px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 32px;
+  }
+
+  .card {
+    gap: 12px;
+  }
+
+  .info {
+    gap: 8px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+
+  .meta {
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .org {
+    font-size: 13px;
+  }
+}

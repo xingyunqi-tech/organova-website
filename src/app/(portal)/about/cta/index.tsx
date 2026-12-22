@@ -18,9 +18,9 @@ export default function CTA() {
         <div className={styles.titleWrap}>
           {/* Roboto Serif Regular 64px，#000 */}
           <h2 className={styles.title}>
-            Join Us in Fixing Drug
+            Human Biology,
             <br />
-            <em className={styles.titleItalic}>Discovery</em>.
+            Before the Clinic.
           </h2>
 
           {/* 灰色细线右箭头 — 跳转到联系页 */}

@@ -1,0 +1,114 @@
+// 1218：标题区用 logo 配色生成的背景图，列表在白底上
+.page {
+  background: #fff;
+  color: #000;
+  font-family: var(--portal-body-font-family);
+}
+
+.hero {
+  padding: 260px var(--portal-content-pad-x) 120px;
+  background:
+    linear-gradient(90deg, rgb(8 4 24 / 60%) 0%, rgb(8 4 24 / 5%) 75%),
+    url("/assets/images/home-v2/bg-1218-news.webp") center / cover no-repeat,
+    #0b0618;
+  color: #fff;
+}
+
+.inner {
+  max-width: var(--portal-content-max);
+  margin: 0 auto;
+}
+
+.body {
+  padding: 72px var(--portal-content-pad-x) 160px;
+  max-width: none;
+}
+
+.title {
+  font-family: var(--portal-hero-font-family);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.intro {
+  margin-top: 32px;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+
+  button {
+    padding: 4px 0;
+    border-bottom: 1px dotted #000;
+    color: #000;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 28px;
+    cursor: pointer;
+
+    &:hover {
+      border-bottom-style: solid;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #c32f8a;
+      outline-offset: 4px;
+    }
+  }
+
+  .tabActive {
+    border-bottom: 2px solid #000;
+    font-weight: 500;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin-top: 56px;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    padding: 148px 32px 64px;
+  }
+  .body {
+    padding: 40px 32px 80px;
+  }
+  .title {
+    font-size: 40px;
+  }
+  .tabs {
+    gap: 12px 28px;
+
+    button {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+  .intro {
+    margin-top: 20px;
+    font-size: 17px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero,
+  .body {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

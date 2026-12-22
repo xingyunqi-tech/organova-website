@@ -1,0 +1,150 @@
+.footer {
+  background: #000;
+  color: white;
+  font-family: var(--portal-body-font-family);
+}
+.body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 84px 48px 50px;
+}
+.brand {
+  h2 {
+    font-size: 36px;
+    line-height: 1.175;
+    font-weight: 800;
+  }
+  p {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.36;
+    color: rgb(255 255 255 / 66%);
+  }
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 74px;
+  padding-bottom: 29px;
+}
+.contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 62px;
+}
+.contact address {
+  font-size: 16px;
+  line-height: 1.36;
+  font-style: normal;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  min-width: 175px;
+}
+.links a,
+.links span {
+  font-size: 14px;
+  line-height: 1.65;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: rgb(255 255 255 / 80%);
+}
+.links .contactLink {
+  color: #f2b544;
+}
+.links a:focus-visible {
+  outline: 2px solid #d239a6;
+  outline-offset: 4px;
+}
+.copyright {
+  font-size: 16px;
+  line-height: 1.36;
+}
+.policies {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgb(255 255 255 / 80%);
+}
+.policies a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ruo {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  padding: 16px 48px 20px;
+}
+.ruo p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 55%);
+}
+
+@media (max-width: 1024px) {
+  .body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 48px 24px 32px;
+  }
+  .brand h2 {
+    font-size: 30px;
+  }
+  .brand p {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .info {
+    gap: 32px;
+    padding: 0;
+  }
+  .contact {
+    gap: 40px;
+  }
+  .contact address,
+  .copyright {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .links {
+    min-width: 0;
+    gap: 8px;
+  }
+  .links a,
+  .links span {
+    font-size: 14px;
+  }
+  .policies {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .ruo {
+    padding: 20px 24px 24px;
+  }
+  .ruo p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 640px) {
+  .body {
+    padding: 40px 20px 32px;
+  }
+  .brand h2 {
+    max-width: 320px;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  .contact {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .ruo {
+    padding: 20px;
+  }
+}

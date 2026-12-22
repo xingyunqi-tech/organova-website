@@ -1,9 +1,12 @@
 import styles from './index.module.scss';
 
-const CONTACT_INFO = [
-  { label: 'Office 1', value: 'US Headquarters\nPhiladelphia, PA' },
-  { label: 'Office 2', value: 'China R&D Center\nNanjing, China' },
-  { label: 'Email', value: 'info@tricbio.com', isEmail: true },
+// 1218：办公地址只保留费城一处；公司邮箱待客户提供
+const CONTACT_INFO: { label: string; value: string; isEmail?: boolean }[] = [
+  {
+    label: 'Office',
+    value: '3675 Market Street, Suite 200\nPhiladelphia, PA 19104',
+  },
+  { label: 'Email', value: 'Company email (to be provided)' },
 ];
 
 export function ContactInfo() {

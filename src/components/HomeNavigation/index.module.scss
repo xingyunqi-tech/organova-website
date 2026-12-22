@@ -1,0 +1,325 @@
+.wrapper {
+  z-index: 100;
+  width: 100%;
+  color: white;
+  font-family: var(--portal-body-font-family);
+}
+
+// 1218：顶部固定导航，首屏透明，滚动后加深色底
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(rgb(0 0 0 / 32%), rgb(0 0 0 / 0%));
+  transition: background-color 0.25s ease;
+
+  &.solid {
+    background: rgb(0 0 0 / 88%);
+    backdrop-filter: blur(8px);
+  }
+}
+
+.hasMenu {
+  position: relative;
+
+  &:hover .dropdown,
+  &:focus-within .dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chevron {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.dropdown {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  right: -120px;
+  gap: 48px;
+  padding: 32px 40px 36px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 4px;
+  background: #0b0a12;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 80%);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.dropdownGroup {
+  min-width: 220px;
+
+  p {
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+    color: #cb5bb6;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links & a {
+    padding: 6px 0;
+    border-bottom: 0;
+    color: rgb(255 255 255 / 82%);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0;
+    text-transform: none;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+// 主导航不再吸底，固定放在页面末尾（页脚上方）
+.bottom {
+  background: #000;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  height: 100px;
+  padding: 0 48px;
+}
+
+.logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 47.455px;
+}
+
+.logoMark {
+  width: 57.667px;
+  height: 43.455px;
+}
+.logoWord {
+  width: 172px;
+  height: 26px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a,
+  .plain {
+    display: block;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    color: rgb(255 255 255 / 78%);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0.64px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  a:hover,
+  a.active {
+    color: white;
+  }
+  a.active {
+    border-bottom-color: white;
+  }
+}
+
+.nav a:focus-visible,
+.menuToggle:focus-visible {
+  outline: 2px solid #d239a6;
+  outline-offset: 5px;
+}
+
+.menuToggle {
+  display: none;
+}
+
+.skipLink {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: white;
+  color: #000;
+  transform: translateY(-120%);
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .top {
+    background: rgb(0 0 0 / 88%);
+  }
+  .chevron {
+    display: none;
+  }
+  .dropdown {
+    display: flex;
+    position: static;
+    flex-direction: column;
+    gap: 16px;
+    padding: 4px 0 12px 16px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav {
+    height: 76px;
+    padding: 0 24px;
+    gap: 24px;
+  }
+  .logo {
+    height: 36px;
+    gap: 10px;
+  }
+  .logoMark {
+    width: 43.25px;
+    height: 32.59px;
+  }
+  .logoWord {
+    width: 129px;
+    height: 19.5px;
+  }
+  .menuToggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .menuIcon {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 14px;
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+    &::after {
+      position: absolute;
+      top: 6px;
+      width: 100%;
+      height: 1px;
+      background: white;
+      content: "";
+    }
+  }
+  .menuIconOpen {
+    height: 1px;
+    border-bottom: 0;
+    transform: rotate(45deg);
+    &::after {
+      top: -1px;
+      transform: rotate(90deg);
+    }
+  }
+  .top .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    padding: 16px 24px 24px;
+    background: #09090b;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    align-items: stretch;
+    gap: 8px;
+    &.open {
+      display: flex;
+      flex-direction: column;
+    }
+    a {
+      padding: 14px 0;
+      font-size: 16px;
+      line-height: 22px;
+      letter-spacing: 0.64px;
+    }
+  }
+  .bottom .nav {
+    height: auto;
+    min-height: 100px;
+    padding: 24px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .bottom .links {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+  .bottom .links a,
+  .bottom .links .plain {
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  .bottom .nav {
+    padding: 24px 20px;
+  }
+  .bottom .links {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+  }
+  .bottom .links a,
+  .bottom .links .plain {
+    width: fit-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .links a {
+    transition: none;
+  }
+}

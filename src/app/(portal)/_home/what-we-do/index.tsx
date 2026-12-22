@@ -1,49 +1,47 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowButton } from '@/components/ArrowButton';
-import { SvgIcon } from '@/components/SvgIcon';
 import styles from './index.module.scss';
 
-const CONTENT = {
-  label: 'WHAT WE DO',
-  title: 'From Biological Complexity to \n Clinical Certainty.',
-  description:
-    'Our Organoid 2.0 (ALI-PDO™) technology is the first to preserve the \n native tumor microenvironment in a scalable format, revealing how \n a drug truly behaves in a patient.',
-  cta: {
-    text: 'Learn more',
-    desc: `The genetic blueprint doesn't guarantee the biological outcome. For decades, \n preclinical models have failed to capture the intricate reality of human \n tumors, leading to a 97% clinical trial failure rate in oncology.
-
-    We are changing that. Our Organoid 2.0 (ALI-PDO™) technology is the first to \n preserve the native tumor microenvironment (TME)—including stromal and \n immune cells—in a high-throughput, scalable format. This living, functional \n model of human biology allows us to see what others can't: how a drug truly \n behaves in a patient.`,
-  },
-};
+// 1218 文档提供的 Learn More 展开文案
+const DETAILS = [
+  'OrgaNova begins with human tissue as a source of biological context. We develop research-ready tissue products and analytical workflows—including histology, tissue microarrays, and biomarker analysis—to support the characterization of tissue structure and disease-relevant features.',
+  'We are expanding this platform through spatial biology and tissue-derived organoid models. Together, these capabilities are intended to connect tissue architecture, molecular context, and functional response across preclinical research.',
+];
 
 export default function WhatWeDo() {
   const [expanded, setExpanded] = useState(false);
-
   return (
-    <section className={styles.section}>
-      <div className={`${styles.main} ${expanded ? styles.hidden : ''}`}>
-        <span className={styles.label}>{CONTENT.label}</span>
+    <section aria-labelledby="what-we-do-title" className={styles.section}>
+      <div className={styles.inner}>
+        <h2 className={styles.label} id="what-we-do-title">
+          WHAT WE DO
+        </h2>
         <div className={styles.content}>
-          <h2 className={styles.title}>{CONTENT.title}</h2>
-          <p className={styles.description}>{CONTENT.description}</p>
-          <ArrowButton onClick={() => setExpanded(true)}>
-            {CONTENT.cta.text}
-          </ArrowButton>
+          <p className={styles.summary}>
+            OrgaNova develops human tissue–based products and research platforms
+            that connect tissue resources with structural, spatial, and
+            functional insight.
+          </p>
+          <div
+            className={styles.detail}
+            hidden={!expanded}
+            id="what-we-do-details"
+          >
+            {DETAILS.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <button
+            aria-controls="what-we-do-details"
+            aria-expanded={expanded}
+            className={styles.toggle}
+            onClick={() => setExpanded(!expanded)}
+            type="button"
+          >
+            {expanded ? 'Show Less' : 'Learn More'}
+          </button>
         </div>
-      </div>
-
-      <div className={`${styles.detail} ${expanded ? styles.visible : ''}`}>
-        <button
-          className={styles.back}
-          onClick={() => setExpanded(false)}
-          type="button"
-        >
-          <SvgIcon className={styles.backArrow} name="arrow-right" size={32} />
-          <span className={styles.backText}>Back</span>
-        </button>
-        <p className={styles.detailText}>{CONTENT.cta.desc}</p>
       </div>
     </section>
   );
